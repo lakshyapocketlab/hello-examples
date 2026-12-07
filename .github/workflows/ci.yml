@@ -24,7 +24,7 @@ jobs:
       - name: Install and type-check
         working-directory: ${{ matrix.example }}
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npm run typecheck
 
   python:
@@ -38,11 +38,10 @@ jobs:
           python-version: "3.12"
       - name: Install the published SDK and compile
         run: |
-          python -m pip install -r python/send-text/requirements.txt
+          python -m pip install --require-hashes -r .github/requirements/examples.txt
           python -c "import lakshyapocketlab_hello"
           python -m py_compile python/send-text/send_text.py
           python -m py_compile smoke-test/python/smoke_test.py
-          python -m pip install -r message-types/python/requirements.txt
           python -m py_compile message-types/python/send.py
 
   go:

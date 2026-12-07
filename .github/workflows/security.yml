@@ -27,8 +27,6 @@ jobs:
       - name: Audit production dependencies (blocking)
         working-directory: ${{ matrix.example }}
         run: |
-          # Examples carry no lockfile: resolve one without installing, then audit it.
-          npm install --package-lock-only --ignore-scripts
           npm audit --omit=dev --audit-level=high
 
   pip-audit:
@@ -41,9 +39,9 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - run: python -m pip install pip-audit==2.10.1
+      - run: python -m pip install --require-hashes -r .github/requirements/audit.txt
       - name: Audit the Python example's dependencies
-        run: pip-audit -r python/send-text/requirements.txt
+        run: pip-audit --require-hashes -r .github/requirements/examples.txt
 
   actionlint:
     name: actionlint
