@@ -12,8 +12,8 @@
     "@lakshyapocketlab/hello": "^1.0.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "tsx": "^4.20.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
     "typescript": "7.0"
   }
 }
